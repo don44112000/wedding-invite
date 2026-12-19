@@ -189,27 +189,48 @@
       if (clearedFraction() >= THRESHOLD) reveal('scratch');
     }
 
+    // A flower follows the pointer over the scratch card — for mouse, pen AND touch, on every
+    // screen (the card hides the OS cursor via CSS, so this flower is the only pointer shown here).
+    var flower = document.createElement('div');
+    flower.className = 'scratch-flower'; flower.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(flower);
+    function moveFlower(e) { flower.style.left = e.clientX + 'px'; flower.style.top = e.clientY + 'px'; }
+    function showFlower(e) { if (revealed) return; moveFlower(e); flower.classList.add('show'); }
+    function hideFlower() { flower.classList.remove('show'); }
+
     function onDown(e) {
       if (revealed) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       drawing = true; last = pos(e);
       try { cv.setPointerCapture(e.pointerId); } catch (err) {}
       if (!touched) { touched = true; if (note) note.classList.add('hide'); }
+      showFlower(e);
       stroke(last, { x: last.x + 0.1, y: last.y + 0.1 });
       e.preventDefault();
     }
     function onMove(e) {
-      if (!drawing || revealed) return;
+      if (revealed) return;
+      showFlower(e);                      // track on hover and while scratching
+      if (!drawing) return;
       var evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [e];
       for (var i = 0; i < evs.length; i++) { var p = pos(evs[i]); stroke(last, p); last = p; }
       check(false);
       e.preventDefault();
     }
-    function onUp() { if (!drawing) return; drawing = false; last = null; if (!revealed) check(true); }
+    function onUp(e) {
+      // A mouse keeps hovering after release (keep the flower); a lifted finger/pen has no hover.
+      if (!e || e.pointerType !== 'mouse') hideFlower();
+      if (!drawing) return;
+      drawing = false; last = null;
+      if (!revealed) check(true);
+    }
+    function onLeave() { if (!drawing) hideFlower(); }
+    cv.addEventListener('pointerover', showFlower);
     cv.addEventListener('pointerdown', onDown);
     cv.addEventListener('pointermove', onMove);
     cv.addEventListener('pointerup', onUp);
     cv.addEventListener('pointercancel', onUp);
+    cv.addEventListener('pointerout', onLeave);
     cv.addEventListener('lostpointercapture', onUp);
     cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
@@ -228,6 +249,7 @@
     }
     function reveal(via) {
       if (revealed) return; revealed = true; drawing = false;
+      hideFlower(); if (flower.parentNode) flower.remove();
       card.classList.add('revealed');
       cv.style.pointerEvents = 'none';
       cv.classList.add('fade');

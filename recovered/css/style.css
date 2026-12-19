@@ -153,7 +153,7 @@ a{color:var(--wine)}
 .dc1{left:4px;top:4px}.dc2{right:4px;top:4px;transform:scaleX(-1)}.dc3{left:4px;bottom:4px;transform:scaleY(-1)}.dc4{right:4px;bottom:4px;transform:scale(-1,-1)}
 .date-face{position:relative;width:100%;height:100%;container-type:inline-size;display:grid;place-content:center;justify-items:center;text-align:center;overflow:hidden;border-radius:6px;
   border:1px solid rgba(184,135,46,.7);background:radial-gradient(circle at 50% 45%,#fffdf5,#f8ecd0 70%)}
-.dc-mandala{position:absolute;inset:-12%;width:124%;height:124%;opacity:.15;animation:spin 90s linear infinite}
+.dc-mandala{position:absolute;inset:0;margin:auto;height:124%;aspect-ratio:1;opacity:.15;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .df-day{position:relative;font:700 max(12px,5.2cqw)/1 var(--f-sans);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--wine)}
 .df-row{position:relative;display:grid;justify-items:center;line-height:1}
@@ -165,8 +165,11 @@ a{color:var(--wine)}
 .date-face .df-row{row-gap:.05em}
 .date-face .df-day{letter-spacing:.2em;text-indent:.2em;margin-bottom:.32em}
 .df-seal{position:relative;margin-top:.7em;font:600 italic max(13px,4.6cqw)/1 var(--f-serif);color:var(--gold);letter-spacing:.2em}
-.scratch-cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:url("../assets/cursor-flower.png") 24 24,crosshair;border-radius:6px;transition:opacity .7s ease;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.scratch-cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:none;border-radius:6px;transition:opacity .7s ease;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .scratch-cv.fade{opacity:0}
+/* Flower that follows the pointer over the scratch card — mouse, pen and touch (card hides OS cursor). */
+.scratch-flower{position:fixed;left:0;top:0;width:54px;height:54px;background:url("../assets/cursor-flower.png") center/contain no-repeat;transform:translate(-50%,-50%) scale(.4);transform-origin:center;opacity:0;pointer-events:none;z-index:9999;transition:opacity .13s ease,transform .13s ease;filter:drop-shadow(0 3px 6px rgba(74,13,24,.45))}
+.scratch-flower.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .date-card.revealed{animation:glow 2.4s ease-out 1}
 @keyframes glow{0%{box-shadow:0 0 0 5px var(--ivory),0 0 0 6.5px var(--gold-l),0 0 0 rgba(255,210,100,0)}40%{box-shadow:0 0 0 5px var(--ivory),0 0 0 6.5px var(--gold-l),0 0 46px 10px rgba(255,205,90,.75)}100%{box-shadow:0 0 0 5px var(--ivory),0 0 0 6.5px var(--gold-l),0 22px 40px -14px rgba(74,13,24,.55)}}
 .scratch-note{font:600 .85rem/1.3 var(--f-sans);color:var(--wine);background:rgba(251,243,227,.85);padding:.3rem .9rem;border-radius:999px;animation:nudge 2.4s ease-in-out infinite}
@@ -189,7 +192,7 @@ a{color:var(--wine)}
 .eyebrow{margin-top:8px}
 .names{display:grid;justify-items:center;margin:8px 0 2px;line-height:1}
 .nm{font:700 clamp(2.5rem,12.4cqw,4.3rem)/1 var(--f-serif);color:var(--wine);text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 12px rgba(184,135,46,.3);letter-spacing:.005em}
-.amp{font:400 clamp(2rem,9cqw,3.2rem)/1.1 var(--f-script);color:var(--gold);margin:-2px 0}
+.amp{font:400 clamp(1.9rem,8cqw,2.9rem)/1 var(--f-script);color:var(--gold);margin:.16em 0 .04em}
 .hero-body .orn{margin-top:8px}
 .invite-line{max-width:25em;margin:10px 0 18px;font:600 italic clamp(1.02rem,4.4cqw,1.28rem)/1.4 var(--f-serif);color:var(--brown)}
 .glow{position:absolute;z-index:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
@@ -233,7 +236,7 @@ a{color:var(--wine)}
 @keyframes spinc{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:420px;margin-top:6px}
 .cd-tile{display:grid;justify-items:center;gap:2px;padding:12px 4px 10px;border-radius:14px;background:rgba(255,249,234,.94);border:1.5px solid var(--gold);box-shadow:0 10px 20px -12px rgba(74,13,24,.6),inset 0 0 0 3px rgba(255,255,255,.6)}
-.cd-tile .n{font:700 clamp(1.7rem,8.4vw,2.5rem)/1 var(--f-serif);color:var(--wine);font-variant-numeric:tabular-nums}
+.cd-tile .n{font:800 clamp(1.6rem,7.8vw,2.35rem)/1 var(--f-sans);color:var(--wine);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .cd-tile .l{font:700 .62rem/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
 .cd-note{font:700 .95rem/1.3 var(--f-sans);color:var(--wine);letter-spacing:.06em;background:rgba(255,249,234,.9);padding:.35rem 1rem;border-radius:999px}
 .cd-done{font:700 clamp(1.5rem,6vw,2rem)/1.2 var(--f-serif);color:var(--wine);background:rgba(255,249,234,.94);padding:14px 20px;border-radius:16px;border:2px solid var(--gold)}
