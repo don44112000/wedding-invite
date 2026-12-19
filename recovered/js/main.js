@@ -1,4 +1,4 @@
-/* Mehek Rutuja & Rohan — Wedding Invitation
+/* Shreyash & Vaishnavi — Wedding Invitation
    Vanilla JS, no dependencies. */
 (function () {
   'use strict';
@@ -148,13 +148,13 @@
       ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(243,217,143,.95)'; ctx.lineWidth = 2.2 * dpr; ctx.beginPath(); ctx.arc(sx, sy, sr * .82, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#f3d98f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '700 ' + Math.round(sr * .68) + 'px "Cormorant Garamond", Georgia, serif'; ctx.fillText('M&R', sx, sy + sr * .04);
+      ctx.font = '700 ' + Math.round(sr * .68) + 'px "Cormorant Garamond", Georgia, serif'; ctx.fillText('S&V', sx, sy + sr * .04);
       // label
       ctx.fillStyle = 'rgba(74,13,24,.92)';
       ctx.font = '700 ' + Math.round(h * 0.105) + 'px "Cormorant Garamond", Georgia, serif'; ctx.fillText('Scratch Here', w / 2, h * 0.58);
       ctx.fillStyle = 'rgba(74,13,24,.78)';
       ctx.font = '700 ' + Math.round(h * 0.052) + 'px Nunito, system-ui, sans-serif';
-      ctx.fillText('TO REVEAL THE WEDDING DATE', w / 2, h * 0.7);
+      ctx.fillText('TO REVEAL THE DATES', w / 2, h * 0.7);
       ctx.font = Math.round(h * 0.09) + 'px Georgia, serif'; ctx.fillStyle = 'rgba(255,248,220,.9)'; ctx.fillText('✦  ✦  ✦', w / 2, h * 0.84);
       grid.fill(0); gridCount = 0;
     }
@@ -235,7 +235,7 @@
       if (btn) { btn.classList.add('reveal-gone'); btn.hidden = true; }
       if (note) note.classList.add('hide');
       if (next) next.hidden = false;
-      if (status) status.textContent = 'Wedding date revealed: Saturday, 21 November 2026.';
+      if (status) status.textContent = 'Wedding dates revealed: 3 and 4 January 2027.';
       burst();
       if (via === 'button' && next) { try { next.focus({ preventScroll: true }); } catch (e) {} }
     }
@@ -273,7 +273,7 @@
      COUNTDOWN — fixed IST target, never the visitor's local time
      ------------------------------------------------------------------ */
   (function countdown() {
-    var TARGET = Date.parse('2026-11-21T18:00:00+05:30');
+    var TARGET = Date.parse('2027-01-04T12:30:00+05:30');
     var d = $('#cd-d'), hh = $('#cd-h'), m = $('#cd-m'), s = $('#cd-s'), box = $('#cd'), done = $('#cd-done'), note = $('.cd-note');
     if (!d) return;
     var pad = function (n) { return n < 10 ? '0' + n : String(n); };

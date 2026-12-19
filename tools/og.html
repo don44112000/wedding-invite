@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!--
+  Open Graph share-card template (1200 x 630) for the Shreyash & Vaishnavi site.
+  Render it to recovered/assets/og-image.jpg with:  node tools/render-og.mjs
+  Asset paths are relative to this file (tools/), so it renders from anywhere in the repo.
+-->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    position:relative;display:flex;align-items:center;gap:44px;padding:40px 48px;
+    font-family:Georgia,'Times New Roman',serif;
+    background-color:#fbf3e3;
+    background-image:url("../recovered/assets/pattern.svg"),
+      radial-gradient(120% 90% at 50% 0%,#fffaf0 0%,#fbf3e3 55%,#f4e6c9 100%);
+    background-size:150px,cover;background-repeat:repeat,no-repeat;
+  }
+  .frame{position:absolute;inset:18px;border:2px solid #d9b25f;border-radius:14px;pointer-events:none}
+  .frame::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(184,135,46,.6);border-radius:9px}
+  .photo{flex:0 0 352px;height:542px;border-radius:176px 176px 16px 16px;overflow:hidden;
+    border:3px solid #d9b25f;box-shadow:0 0 0 6px #fbf3e3,0 0 0 7.5px #d9b25f,0 20px 36px -18px rgba(74,13,24,.55)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .info{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding-right:8px}
+  .seal{width:92px;height:92px;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 28%,#b52f44,#7a1628 55%,#4a0d18);
+    box-shadow:0 5px 12px rgba(0,0,0,.35),inset 0 0 0 3px rgba(217,178,95,.9),inset 0 0 0 5px rgba(74,13,24,.6);
+    color:#f3d98f;font-weight:700;font-size:34px;margin-bottom:18px}
+  .seal span{margin-top:2px}
+  .eyebrow{font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:20px;letter-spacing:9px;color:#6e1423;margin-bottom:14px}
+  .names{font-weight:700;color:#6e1423;line-height:1.02;letter-spacing:.5px}
+  .names .l1,.names .l2{font-size:76px}
+  .names .amp{color:#b8872e;font-style:italic;font-weight:400;margin-right:6px}
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0 18px;color:#d9b25f}
+  .divider .line{width:150px;height:0;border-top:1.6px solid #d9b25f}
+  .divider .dia{width:12px;height:12px;background:#d9b25f;transform:rotate(45deg)}
+  .date{font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:30px;letter-spacing:4px;color:#4a0d18;margin-bottom:12px}
+  .venue{font-style:italic;font-size:23px;color:#4a3326;line-height:1.45}
+  .venue .sub{font-size:19px;color:#8a5a14}
+</style></head>
+<body>
+  <div class="frame"></div>
+  <div class="photo"><img src="../recovered/assets/scene-couple.webp" alt=""></div>
+  <div class="info">
+    <div class="seal"><span>S&amp;V</span></div>
+    <div class="eyebrow">WEDDING INVITATION</div>
+    <div class="names"><div class="l1">Shreyash</div><div class="l2"><span class="amp">&amp;</span>Vaishnavi</div></div>
+    <div class="divider"><span class="line"></span><span class="dia"></span><span class="line"></span></div>
+    <div class="date">3 &amp; 4 JANUARY 2027</div>
+    <div class="venue">Reve Gurjar Mangal Karyalay · Burhanpur (M.P.)<br><span class="sub">Haldi · Pimpri Pancham, Muktainagar (M.H.)</span></div>
+  </div>
+</body></html>

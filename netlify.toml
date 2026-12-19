@@ -1,0 +1,13 @@
+# Netlify deploy config for the Shreyash & Vaishnavi wedding site.
+# The site's files live in recovered/, so that folder is published as the site root
+# (index.html becomes "/", assets become "/assets/...").
+# The build step rewrites the Open Graph tags to absolute URLs so WhatsApp/Facebook
+# link previews work. See build-og.mjs.
+
+[build]
+  command = "node build-og.mjs"
+  publish = "recovered"
+
+# Optional: set a custom domain base for OG tags in the Netlify UI
+# (Site settings → Environment variables → SITE_URL = https://your-domain.com).
+# If unset, Netlify's own URL env var is used automatically.

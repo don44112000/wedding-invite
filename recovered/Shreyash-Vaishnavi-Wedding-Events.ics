@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shreyash & Vaishnavi//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shreyash & Vaishnavi Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:haldi-2027@shreyash-vaishnavi-wedding-invitation
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T100000
+DTEND;TZID=Asia/Kolkata:20270103T130000
+SUMMARY:Haldi | Shreyash & Vaishnavi Wedding
+DESCRIPTION:Haldi — Sunday\, 3 January 2027\, 10:00 AM IST onwards. Times
+  are Indian Standard Time (IST). Directions: https://maps.app.goo.gl/CGnT7
+ t2UKYFcJHsM9
+LOCATION:Pimpri Pancham\, Muktainagar\, Maharashtra (M.H.)\, India
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:vivah-2027@shreyash-vaishnavi-wedding-invitation
+DTSTAMP:20261219T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T123000
+DTEND;TZID=Asia/Kolkata:20270104T153000
+SUMMARY:Vivah (Lagna) | Shreyash & Vaishnavi Wedding
+DESCRIPTION:Vivah (Lagna) — Monday\, 4 January 2027\, 12:30 PM IST. Times
+  are Indian Standard Time (IST). Directions: https://maps.app.goo.gl/6i4gc
+ GAERWZDLTpT9
+LOCATION:Reve Gurjar Mangal Karyalay\, Burhanpur\, Madhya Pradesh (M.P.)\,
+  India
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

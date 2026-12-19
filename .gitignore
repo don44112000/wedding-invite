@@ -1,0 +1,14 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Node (none committed, but just in case a tool pulls deps later)
+node_modules/
+
+# Local deploy / tooling scratch
+.netlify/
+.vercel/
