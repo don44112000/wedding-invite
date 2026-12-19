@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <path id="p" d="M0-10C5-18 5-27 0-34-5-27-5-18 0-10z"/>
+    <g id="f" fill="none" stroke="#b8872e" stroke-opacity=".2" stroke-width="1">
+      <circle r="3"/><circle r="8"/><circle cx="0" cy="-38" r="1.6" fill="#b8872e" fill-opacity=".25"/>
+      <use xlink:href="#p"/><use xlink:href="#p" transform="rotate(45)"/><use xlink:href="#p" transform="rotate(90)"/><use xlink:href="#p" transform="rotate(135)"/>
+      <use xlink:href="#p" transform="rotate(180)"/><use xlink:href="#p" transform="rotate(225)"/><use xlink:href="#p" transform="rotate(270)"/><use xlink:href="#p" transform="rotate(315)"/>
+    </g>
+  </defs>
+  <use xlink:href="#f" x="60" y="60"/>
+  <use xlink:href="#f" x="0" y="0"/><use xlink:href="#f" x="120" y="0"/><use xlink:href="#f" x="0" y="120"/><use xlink:href="#f" x="120" y="120"/>
+  <path d="M30 30c6-6 12 0 6 6s-12 0-6-6zM90 90c6-6 12 0 6 6s-12 0-6-6zM90 30c6 6 0 12-6 6s0-12 6-6zM30 90c6 6 0 12-6 6s0-12 6-6z" fill="#b8872e" fill-opacity=".14"/>
+</svg>
