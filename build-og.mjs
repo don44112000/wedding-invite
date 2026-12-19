@@ -11,12 +11,14 @@
  *   1. SITE_URL              — manual override / custom domain (e.g. https://shreyash-vaishnavi.com)
  *   2. URL                   — Netlify production URL
  *   3. DEPLOY_PRIME_URL      — Netlify branch/preview URL
- *   4. VERCEL_PROJECT_PRODUCTION_URL — Vercel stable production domain
- *   5. VERCEL_URL            — Vercel per-deploy URL
+ *   4. CF_PAGES_URL          — Cloudflare Pages deploy URL
+ *   5. VERCEL_PROJECT_PRODUCTION_URL — Vercel stable production domain
+ *   6. VERCEL_URL            — Vercel per-deploy URL
  * If none are set (e.g. local dev), the tags are left relative and nothing breaks.
+ * Works on Netlify, Cloudflare Pages and Vercel with no config.
  *
  * Usage:
- *   node build-og.mjs                         # auto (Netlify/Vercel set env during build)
+ *   node build-og.mjs                         # auto (the host sets env during build)
  *   SITE_URL=https://your-domain.com node build-og.mjs   # manual, before a drag-and-drop deploy
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -28,7 +30,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const indexPath = process.argv[2] ? resolve(process.argv[2]) : join(root, 'recovered', 'index.html');
 
 function resolveBase() {
-  let u = process.env.SITE_URL || process.env.URL || process.env.DEPLOY_PRIME_URL;
+  let u = process.env.SITE_URL || process.env.URL || process.env.DEPLOY_PRIME_URL || process.env.CF_PAGES_URL;
   if (!u && process.env.VERCEL_PROJECT_PRODUCTION_URL) u = 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!u && process.env.VERCEL_URL) u = 'https://' + process.env.VERCEL_URL;
   if (!u) return null;

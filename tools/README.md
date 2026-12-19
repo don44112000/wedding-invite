@@ -84,12 +84,14 @@ node build-og.mjs                 # no env -> leaves relative URLs (fine for loc
 SITE_URL=https://your-site.example node build-og.mjs   # inject absolute URLs manually
 ```
 
-It resolves the base URL from, in order: `SITE_URL`, `URL`, `DEPLOY_PRIME_URL`,
+It resolves the base URL from, in order: `SITE_URL`, `URL`, `DEPLOY_PRIME_URL`, `CF_PAGES_URL`,
 `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL`. It rewrites `og:image`, `og:url`,
 `og:image:secure_url`, `twitter:image`, and the canonical link. It is **idempotent**.
 
 - **Netlify**: `netlify.toml` runs `node build-og.mjs` and publishes `recovered/`. `URL` is set
   automatically.
+- **Cloudflare Pages**: set Build command `node build-og.mjs`, Build output directory `recovered`.
+  `CF_PAGES_URL` is set automatically. (Lets you pick the production branch during setup.)
 - **Vercel**: `vercel.json` runs `node build-og.mjs` and serves `recovered/`. `VERCEL_URL` /
   `VERCEL_PROJECT_PRODUCTION_URL` are set automatically.
 
