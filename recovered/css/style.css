@@ -192,7 +192,7 @@ a{color:var(--wine)}
 .eyebrow{margin-top:8px}
 .names{display:grid;justify-items:center;margin:8px 0 2px;line-height:1}
 .nm{font:700 clamp(2.5rem,12.4cqw,4.3rem)/1 var(--f-serif);color:var(--wine);text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 12px rgba(184,135,46,.3);letter-spacing:.005em}
-.amp{font:400 clamp(1.9rem,8cqw,2.9rem)/1 var(--f-script);color:var(--gold);margin:.16em 0 .04em}
+.amp{font:400 clamp(1.9rem,8cqw,2.9rem)/1 var(--f-script);color:var(--gold);margin:.16em 0 .04em;transform:translateY(.2em)}
 .hero-body .orn{margin-top:8px}
 .invite-line{max-width:25em;margin:10px 0 18px;font:600 italic clamp(1.02rem,4.4cqw,1.28rem)/1.4 var(--f-serif);color:var(--brown)}
 .glow{position:absolute;z-index:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
