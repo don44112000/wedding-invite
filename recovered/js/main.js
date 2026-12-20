@@ -292,7 +292,7 @@
   });
 
   /* ------------------------------------------------------------------
-     COUNTDOWN — fixed IST target, never the visitor's local time
+     COUNTDOWN — fixed India-time target, never the visitor's local time
      ------------------------------------------------------------------ */
   (function countdown() {
     var TARGET = Date.parse('2027-01-04T12:30:00+05:30');
